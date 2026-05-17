@@ -1,0 +1,16 @@
+name = "passpartu-api"
+main = "worker.js"
+compatibility_date = "2024-09-01"
+
+# Smart Placement: by default Workers run on the Cloudflare edge closest to
+# the USER. That's bad for us — OpenAI geo-blocks several countries, and an
+# outbound request from a user-region edge gets a 403. Smart Placement lets
+# Cloudflare ML pick the optimal placement (typically near api.openai.com,
+# i.e. US-EAST) so OpenAI sees a US IP regardless of where the user is.
+[placement]
+mode = "smart"
+
+# Set these via `wrangler secret put OPENAI_API_KEY` etc.
+# (Don't put real keys here — wrangler.toml gets committed.)
+[vars]
+# (empty; secrets only)

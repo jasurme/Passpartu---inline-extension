@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Passpartu — Settings</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="options">
+  <main>
+    <h1>Passpartu Settings</h1>
+
+    <section>
+      <h2>General</h2>
+      <label class="row"><input type="checkbox" id="enabled" /> Enabled</label>
+      <label class="row"><input type="checkbox" id="enableWebSearch" /> Let the AI search the web when it needs current info</label>
+    </section>
+
+    <section id="dev-section" hidden>
+      <h2>Developer settings</h2>
+      <p class="hint">Free mode (default) routes through our hosted backend — no key needed. Turn this on to bring your own OpenAI / Tavily keys and pick any model OpenAI supports.</p>
+      <p class="hint">Your keys stay on your device. They're saved in this browser's per-extension storage and sent directly to OpenAI / Tavily over HTTPS — they never touch our servers, and we have no logging or analytics that could see them.</p>
+      <label class="row"><input type="checkbox" id="useDevKeys" /> Use my own API keys</label>
+      <fieldset id="dev-fields" disabled>
+        <label>Model
+          <select id="modelSelect">
+            <option value="gpt-4o-mini">gpt-4o-mini — cheap & fast (default)</option>
+            <option value="gpt-4o">gpt-4o — flagship multimodal</option>
+            <option value="gpt-4.1">gpt-4.1</option>
+            <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+            <option value="gpt-4-turbo">gpt-4-turbo</option>
+            <option value="o3-mini">o3-mini — reasoning, cheap</option>
+            <option value="o1-mini">o1-mini — reasoning</option>
+            <option value="o1">o1 — reasoning, premium</option>
+            <option value="__custom__">Custom model name…</option>
+          </select>
+        </label>
+        <label id="customModelLabel" hidden>Custom model name
+          <input type="text" id="customModel" placeholder="e.g. gpt-5" />
+        </label>
+        <label>OpenAI API key
+          <input type="password" id="apiKey" placeholder="sk-…" autocomplete="off" />
+        </label>
+        <label>Tavily API key (for web search)
+          <input type="password" id="tavilyApiKey" placeholder="tvly-…" autocomplete="off" />
+        </label>
+      </fieldset>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="primary">Save</button>
+      <span id="save-status"></span>
+      <button id="dev-toggle" class="dev-toggle" type="button" title="Developer settings">Developer settings</button>
+    </div>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "passpartu",
+  "version": "0.1.2",
+  "description": "Firefox extension: write %free text queries inline anywhere; LLM answer replaces them in place.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "build:watch": "node build.js --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:eval": "vitest run tests/evals"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.4"
+  }
+}
