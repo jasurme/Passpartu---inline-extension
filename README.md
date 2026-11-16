@@ -2,14 +2,6 @@
 
 Type `%free text question%` in any text box on the web. The LLM answer replaces the question, in place. No popup, no copy-paste, no slash-commands — anything after `%` is the prompt.
 
-```
-draft tweet → "thinking about %elon's net worth in 2026% lately…"
-                                                          ↓
-draft tweet → "thinking about $230B (per Bloomberg index) lately…"
-```
-
-Works on plain `<textarea>`, `<input>`, and the rich contenteditable editors used by X/Twitter, Gmail, Slack, Discord, LinkedIn, Reddit, GitHub.
-
 ## How to use
 
 Two ways to fire a query:
